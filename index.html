@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Early-Stage Prediction of Review Effort in AI-Generated Pull Requests</title><meta name="description" content="A triage desk for pull requests written by AI agents: which ones will cost your team the most review time, seen before anyone starts to read."><link rel="canonical" href="https://technoob05.github.io/pr-triage-page/"><meta name="theme-color" content="#0c8f8a">
+<meta property="og:type" content="website"><meta property="og:title" content="Early-Stage Prediction of Review Effort in AI-Generated Pull Requests"><meta property="og:description" content="A triage desk for pull requests written by AI agents: which ones will cost your team the most review time, seen before anyone starts to read."><meta property="og:url" content="https://technoob05.github.io/pr-triage-page/"><meta property="og:image" content="https://technoob05.github.io/pr-triage-page/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="citation_title" content="Early-Stage Prediction of Review Effort in AI-Generated Pull Requests"><meta name="citation_author" content="Dao Sy Duy Minh"><meta name="citation_author" content="Huynh Trung Kiet"><meta name="citation_author" content="Nguyen Lam Phu Quy"><meta name="citation_author" content="Pham Phu Hoa"><meta name="citation_author" content="Tran Chi Nguyen"><meta name="citation_author" content="Nguyen Dinh Ha Duong"><meta name="citation_author" content="Truong Bao Tran"><meta name="citation_publication_date" content="2026/01"><meta name="citation_conference_title" content="MSR 2026"><meta name="citation_pdf_url" content="https://arxiv.org/pdf/2601.00753">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🩺</text></svg>">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;800&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;-webkit-text-size-adjust:100%}img,video,svg{max-width:100%;display:block}video{width:100%;height:auto;background:#000}
+main{max-width:1080px;margin:0 auto;padding:0 22px 70px}section{margin-top:72px}h1{margin:0;line-height:1.08;text-wrap:balance}h2{margin:0 0 18px;line-height:1.15;text-wrap:balance}p{max-width:72ch}
+a{color:inherit}button,input{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:4px solid var(--focus);outline-offset:3px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 28px}.btns a{text-decoration:none}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:right;padding:9px 12px;font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left}
+pre{overflow-x:auto;margin:0 0 12px;padding:18px}.note{font-size:.88em}figure{margin:0}figcaption{margin-top:10px}.chips{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px;padding:0;border:0}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+:root{--focus:#d8343f}
+body{font:18px/1.6 "Nunito Sans","Avenir Next",sans-serif;color:#0e3440;background:#dff2ee linear-gradient(#dff2ee,#f3fbf9) fixed}
+h1,h2,h3,b,strong{font-weight:800}h1{font-size:clamp(32px,5vw,58px);line-height:1.1;margin:14px 0 0;max-width:18em}h2{font-size:clamp(27px,3.8vw,42px);line-height:1.15}
+.sign{display:inline-flex;align-items:center;gap:16px;background:#0c8f8a;color:#fff;font-weight:800;font-size:clamp(22px,3vw,32px);letter-spacing:.04em;border-radius:16px;padding:10px 24px 10px 12px}.sign i{display:block;width:44px;height:44px;border-radius:10px;background:#1f9d57 linear-gradient(#fff 0 0) center/28px 8px no-repeat;position:relative}.sign i::after{content:"";position:absolute;left:18px;top:8px;width:8px;height:28px;background:#fff}
+header{padding:44px 0 0}.auth{color:#3f636c;margin:16px 0 8px;max-width:52em}.venue{display:inline-block;background:#d8343f;color:#fff;font-weight:800;border-radius:99px;padding:4px 18px;margin:0}
+.lead{font-size:clamp(20px,2.4vw,25px);line-height:1.4;margin:16px 0 0;max-width:36em}
+.btns a,button{background:#0e3440;color:#fff;border:0;border-radius:12px;padding:11px 20px;font-weight:800;line-height:1.3}.btns a:hover,button:hover{background:#0c8f8a}
+#beat{display:block;width:100%;height:90px;margin:8px 0 -6px}
+.room{background:#fff;border:3px solid #bfdcd9;border-radius:22px;padding:26px 28px}.room>p:first-child{margin-top:0}.room>p:last-child{margin-bottom:0}video{border:6px solid #fff;border-radius:22px;box-shadow:0 12px 34px #0c8f8a33;margin-top:18px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.three .room{border-top:16px solid var(--c)}.num{display:block;font-size:clamp(36px,5vw,58px);font-weight:800;line-height:1.1;color:var(--c)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 20px}.chips button{background:#fff;color:#0e3440;border:3px solid #0c8f8a;padding:8px 16px}.chips button[aria-pressed=true]{background:#0c8f8a;color:#fff}
+#ward{display:grid;grid-template-columns:repeat(20,1fr);gap:7px}#ward i{aspect-ratio:1/1.12;border-radius:28%;background:#d3e2e3;position:relative;transition:background .25s}#ward i::before,#ward i::after{content:"";position:absolute;top:40%;width:14%;aspect-ratio:1;border-radius:50%;background:#fff}#ward i::before{left:25%}#ward i::after{right:25%}#ward i.on{background:#d8343f}
+.say{font-size:21px;margin:18px 0 0}.say b{color:#d8343f}
+.bars{display:grid;gap:12px;margin:6px 0 0}.bars div{display:grid;grid-template-columns:13em 1fr;gap:14px;align-items:center;font-weight:600}.bars u{display:block;text-decoration:none;background:#8fa9ad;color:#fff;border-radius:9px;padding:6px 14px;font-weight:800;text-align:right;transition:width .5s}.bars .me u{background:#0a7a76}
+.note{color:#3f636c;max-width:none;font-size:16px}pre{background:#fff;border:3px solid #bfdcd9;border-radius:14px;font-size:14px}main a:not(.btns a){color:#0a6f73}li{margin-bottom:10px}
+@media(max-width:760px){.three{grid-template-columns:1fr}#ward{grid-template-columns:repeat(10,1fr)}.room{padding:20px 16px}.bars div{grid-template-columns:1fr;gap:4px}}
+@media(prefers-reduced-motion:reduce){#ward i,.bars u{transition:none}}
+</style></head>
+<body>
+<main>
+<header>
+<div class="sign"><i></i>PR TRIAGE</div>
+<h1>Early-Stage Prediction of Review Effort in AI-Generated Pull Requests</h1>
+<p class="auth">Dao Sy Duy Minh*, Huynh Trung Kiet*, Nguyen Lam Phu Quy, Pham Phu Hoa, Tran Chi Nguyen, Nguyen Dinh Ha Duong, Truong Bao Tran (* equal contribution)</p>
+<p class="venue">MSR 2026</p>
+<p class="lead">The waiting room is full of code written by AI agents. Which changes will take up most of your day? A few quick signs tell, before anyone starts to read.</p>
+<canvas id="beat" aria-hidden="true"></canvas>
+<div class="btns"><a href="https://arxiv.org/abs/2601.00753">Paper</a><a href="https://doi.org/10.1145/3793302.3793609">ACM version</a><a href="https://huggingface.co/datasets/hao-li/AIDev">Dataset</a><a href="https://zenodo.org/records/25551173">Code</a><a href="#catch">Pick one in five</a><a href="#desk">Compare the agents</a></div>
+<video controls playsinline preload="metadata" poster="assets/poster.jpg" src="assets/pr-triage.mp4" aria-label="Explainer video with sound and captions on screen"></video>
+<p class="note">Correction: this page and the film follow the corrected version of the paper, sent to arXiv in December 2026. We recomputed all results from the public dataset. The published version said that size and file signs beat text; the new results do not support that. The paper lists the changes at the end.</p>
+</header>
+<section><h2>Three ways it can go</h2><p>We studied 33,707 pull requests written by AI agents in 2,836 public projects with more than 100 stars.</p>
+<div class="three"><div class="room" style="--c:#1f9d57"><h3 style="margin:0">In and out</h3><span class="num">28.3%</span><p style="margin-bottom:0">of all of them are merged within one minute. Ten projects hold 89% of these instant merges.</p></div>
+<div class="room" style="--c:#a56c00"><h3 style="margin:0">Back and forth</h3><span class="num">66.6%</span><p style="margin-bottom:0">is the share merged among the rest, once they are closed. Here a person may look, comment and look again.</p></div>
+<div class="room" style="--c:#d8343f"><h3 style="margin:0">Gone quiet</h3><span class="num">4.0%</span><p style="margin-bottom:0">of the 2,364 rejected ones with human feedback got no further commit and were closed more than 14 days later. We call this ghosting.</p></div></div></section>
+<section id="catch"><h2>You have time to check one in five</h2><div class="room">
+<p>Here are one hundred costly pull requests, the quarter of all requests that collects the most reviews and comments. How many do you find in time?</p>
+<div class="chips" role="group" aria-label="How to choose"><button type="button" data-m="0">Nobody checks</button><button type="button" data-m="1">Pick at random</button><button type="button" data-m="2">Let the model pick</button></div>
+<div id="ward" role="img" aria-label="One hundred pull requests, found ones in red"></div>
+<p class="say" id="cs" role="status"></p>
+<p class="note">The model ranks every new pull request by expected effort and you check the top 20%. The 76% is the number in the paper; which icon lights up is only a drawing.</p></div></section>
+<section><h2>Size is not the story</h2><div class="room">
+<p>It is easy to think that big changes cost the most time. For AI agents, the size of the first change tells little. The title and description tell far more. A coin flip scores 0.5, a perfect ranking 1.</p>
+<div class="chips" role="group" aria-label="Where the check is tested" id="sz"></div>
+<div class="bars" id="b1"></div><p class="say" id="ss" role="status"></p>
+<p class="note">AUC: the chance that a costly pull request is ranked above an ordinary one. The numbers are from Table 3 of the paper. Each row uses only the signs named on the left.</p></div></section>
+<section id="desk"><h2>Who sent it?</h2><div class="room"><p>Which agent sent it already tells a lot. Pick one and see how its pull requests behave.</p>
+<div class="chips" role="group" aria-label="Agent" id="ag"></div><div class="bars" id="b2"></div><p class="say" id="as" role="status"></p>
+<p class="note">Costly and merged at once: share of all pull requests of the agent. Ghosted: share of its rejected pull requests with human feedback. Numbers from Table 2. The bars describe the past; agents change fast.</p></div></section>
+<section><h2>What triage cannot do</h2><div class="room"><ul style="margin:0;padding-left:22px"><li>It predicts review effort. It does not say whether the code is good.</li><li>It is weaker on a project it has never seen: the score drops from 0.95 to 0.78.</li><li>It does not carry over to an agent it has never seen: the score is then between 0.53 and 0.70. Train it on your own history.</li><li>Use it to sort the queue, not to reject. A new or better agent should not pay for the past of others.</li><li>The link between these signs and effort is a correlation, not a cause. Effort also counts messages from bots; leaving them out gives the same label in 88% of cases, and the check still scores 0.94.</li><li>Agents change fast, so a model like this needs to be watched and trained again.</li></ul></div></section>
+<section id="cite"><h2>Cite</h2><pre id="bib">@inproceedings{minh2026early,
+  title     = {Early-Stage Prediction of Review Effort in {AI}-Generated Pull Requests},
+  author    = {Dao Sy Duy Minh and Huynh Trung Kiet and Nguyen Lam Phu Quy and Pham Phu Hoa and Tran Chi Nguyen and Nguyen Dinh Ha Duong and Truong Bao Tran},
+  booktitle = {23rd International Conference on Mining Software Repositories (MSR &#x27;26)},
+  year      = {2026},
+  doi       = {10.1145/3793302.3793609},
+  note      = {arXiv:2601.00753}
+}</pre><button id="copy" type="button">Copy BibTeX</button><p style="font-size:15px;line-height:1.5;margin:22px 0 0">Film, poster and page by <a href="https://technoob05.github.io">Dao Sy Duy Minh</a>, free to share, translate and remix under <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>: name the author, link this page and say what you changed. The paper, its figures, photos, data and logos belong to their owners.</p></section>
+<p class="note">Questions: write to the authors listed in the <a href="https://arxiv.org/abs/2601.00753">paper</a>.</p>
+</main>
+<script>
+const $=i=>document.getElementById(i),still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+(()=>{const c=$("beat"),x=c.getContext("2d");let W;const size=()=>{const r=Math.min(devicePixelRatio||1,2);W=c.clientWidth;c.width=W*r;c.height=90*r;x.setTransform(r,0,0,r,0,0);draw(0)};
+const draw=t=>{x.clearRect(0,0,W,90);x.beginPath();const ph=t*.12;for(let i=0;i<=W;i+=2){const u=(i+ph)%230;let v=0;if(u>90&&u<100)v=-(u-90)*.5;else if(u>=100&&u<110)v=-5+(u-100)*4.4;else if(u>=110&&u<124)v=39-(u-110)*4.4;else if(u>=124&&u<134)v=-22+(u-124)*2.2;else if(u>155&&u<190)v=Math.sin((u-155)/35*Math.PI)*7;x[i?"lineTo":"moveTo"](i,52-v)}x.strokeStyle="#d8343f";x.lineWidth=3.5;x.lineJoin="round";x.stroke()};
+addEventListener("resize",size);size();if(!still){let l=0;const go=t=>{if(t-l>32){l=t;draw(t)}requestAnimationFrame(go)};requestAnimationFrame(go)}})();
+$("ward").innerHTML="<i></i>".repeat(100);let sd=7;const rn=()=>(sd=(sd*1664525+1013904223)%4294967296)/4294967296,mixd=()=>{const a=[...Array(100).keys()];for(let i=99;i;i--){const j=Math.floor(rn()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a},best=mixd();
+const cb=[...document.querySelectorAll("[data-m]")],ward=m=>{const n=[0,20,76][m],o=m===2?best:mixd(),s=new Set(o.slice(0,n));[...$("ward").children].forEach((e,i)=>e.className=s.has(i)?"on":"");cb.forEach((b,i)=>b.setAttribute("aria-pressed",i===m));$("cs").innerHTML=["All one hundred will reach your desk unannounced.","You find about <b>20</b>. The other 80 arrive unannounced.","You find <b>76</b>, for the same amount of checking."][m]};cb.forEach((b,i)=>b.onclick=()=>ward(i));ward(0);
+const bar=(id,rows,f)=>$(id).innerHTML=rows.map(([n,v,w,me])=>`<div class="${me?"me":""}"><span>${n}</span><u style="width:${Math.max(w,1)}%;min-width:4.6em;${me?"":"background:#56757b"}">${f(v)}</u></div>`).join("");
+const chips=(id,L,f)=>{L.forEach((n,i)=>{const b=document.createElement("button");b.type="button";b.textContent=n;b.onclick=()=>go(i);$(id).append(b)});const go=k=>{f(k);[...$(id).children].forEach((b,i)=>b.setAttribute("aria-pressed",i===k))};go(0)};
+const SG=[["Size alone",.704,.603],["Size and files",.828,.645],["Agent alone",.871,.720],["Words of title and description",.934,.774],["All signs",.947,.783],["All signs, size and files removed",.947,.781]];
+chips("sz",["Later requests, known projects","Projects never seen"],k=>{bar("b1",SG.map(q=>[q[0],q[k+1],q[k+1]*100,q[0].startsWith("All")]),v=>v.toFixed(2));$("ss").innerHTML=k?"On new projects the full check gets <b>0.78</b>, about as good as the words alone.":"Take size and files out, and the score stays at <b>0.95</b>."});
+const AG=[["Codex",7.5,42.9,10.2,"Often merged at once and rarely costly, but it goes quiet more than the others."],["Copilot",55.8,.1,2.4,"It opens 98% of its requests with an empty first commit, so the first size says nothing."],["Devin",66.9,1.0,1.1,"Two in three need much review, and it almost never goes quiet."],["Cursor",40.2,8.6,8.1,"In the middle: some instant merges, many long talks."],["Claude",34.4,2.9,4.7,"The smallest group here, 523 requests."]];
+chips("ag",AG.map(a=>a[0]),k=>{const a=AG[k];bar("b2",[["Costly",a[1],a[1],1],["Merged at once",a[2],a[2]],["Ghosted",a[3],a[3]]],v=>v.toFixed(1)+"%");$("as").textContent=a[4]});
+</script>
+<script>document.getElementById("copy").onclick=async e=>{const t=document.getElementById("bib").textContent;try{await navigator.clipboard.writeText(t);e.target.textContent="Copied"}catch{getSelection().selectAllChildren(document.getElementById("bib"));e.target.textContent="Selected, press copy"}setTimeout(()=>e.target.textContent="Copy BibTeX",2000)}</script></body></html>
